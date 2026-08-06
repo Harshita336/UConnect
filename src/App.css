@@ -1,0 +1,133 @@
+:root {
+  --color-primary: #d32f2f;
+  --color-primary-dark: #b91c1c;
+  --color-primary-soft: rgba(211, 47, 47, 0.08);
+  --color-bg: #f3f4f6;
+  --color-surface: #ffffff;
+  --color-border: #e5e7eb;
+  --color-border-strong: #d1d5db;
+  --color-text: #111827;
+  --color-text-muted: #6b7280;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --shadow-sm: 0 4px 12px rgba(17, 24, 39, 0.06);
+  --shadow-md: 0 10px 24px rgba(17, 24, 39, 0.08);
+  --transition-fast: 0.2s ease;
+  --max-content-width: 1280px;
+  --container-pad-x: 16px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  min-height: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Consistent heading weights (non-landing only) */
+.App:not(.is-landing) :is(h1, h2, h3) {
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+.App:not(.is-landing) :is(p, span, li, label, input, textarea, button) {
+  font-weight: 400;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid rgba(211, 47, 47, 0.35);
+  outline-offset: 2px;
+}
+
+/* Shared component primitives used across screens */
+.App:not(.is-landing) :is(.back-button, .back-link, .cancel-btn, .cancel-button, .action-btn, .dialog-btn, .download-btn) {
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-strong);
+  transition: all var(--transition-fast);
+}
+
+.App:not(.is-landing) :is(.submit-btn, .post-button, .post-answer-btn, .ask-btn, .ask-doubt-btn, .book-btn, .login-button) {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-primary);
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.App:not(.is-landing) :is(.submit-btn, .post-button, .post-answer-btn, .ask-btn, .ask-doubt-btn, .book-btn, .login-button):hover {
+  background: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+}
+
+.App:not(.is-landing) :is(.form-input, .form-textarea, .form-file, .title-input, .description-textarea, .answer-textarea, .dialog-textarea) {
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+}
+
+.App:not(.is-landing) :is(.form-input, .form-textarea, .form-file, .title-input, .description-textarea, .answer-textarea, .dialog-textarea):focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.12);
+}
+
+.App:not(.is-landing) :is(.question-card, .answers-section, .your-answer-section, .ask-form-container, .ask-doubt-main, .classroom-info, .tabs-container, .faculty-section, .profile-card, .row-card, .classroom-card, .notification-item, .course-card) {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.App:not(.is-landing) :is(.tag, .question-tag, .tag-button) {
+  border-radius: 999px;
+}
+
+/* Normalize page container widths and side margins */
+.App:not(.is-landing) :is(.content, .dashboard-content, .faculty-content, .profile-content, .courses-container, .notification-content, .ask-content, .ask-doubt-content, .question-content, .classroom-content) {
+  max-width: var(--max-content-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--container-pad-x);
+  padding-right: var(--container-pad-x);
+}
+
+.App {
+  min-height: 100vh;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --container-pad-x: 14px;
+  }
+}
